@@ -19,103 +19,338 @@
 
     body {
       font-family: var(--font-body);
-      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      background: linear-gradient(180deg, #1d4ed8 0%, #0ea5e9 42%, #38bdf8 72%, #86efac 100%);
+      background-attachment: fixed;
       min-height: 100vh;
       color: #1e293b;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+      position: relative;
     }
 
     .font-display {
       font-family: var(--font-display);
     }
 
-    /* Nút bấm game dạng nổi 3D */
+    /* ===================== BỐI CẢNH ĐỒ HỌA GAME ĐIỆN TỬ ===================== */
+    .game-bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(-12%); }
+      50% { transform: translateX(8%); }
+      100% { transform: translateX(-12%); }
+    }
+    @keyframes cloudDriftSlow {
+      0% { transform: translateX(10%); }
+      50% { transform: translateX(-10%); }
+      100% { transform: translateX(10%); }
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes progressStripe {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 0; }
+    }
+    @keyframes floatUpScore {
+      0% { opacity: 0; transform: translate(-50%, 12px) scale(0.6); }
+      20% { opacity: 1; transform: translate(-50%, -8px) scale(1.18); }
+      80% { opacity: 1; transform: translate(-50%, -44px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -68px) scale(0.92); }
+    }
+    @keyframes pulseChevron {
+      0%, 100% { transform: translateX(0); opacity: 0.7; }
+      50% { transform: translateX(4px); opacity: 1; }
+    }
+
+    .cloud-a { animation: cloudDrift 28s ease-in-out infinite; }
+    .cloud-b { animation: cloudDriftSlow 36s ease-in-out infinite; }
+    .float-bob { animation: floatBob 4.2s ease-in-out infinite; }
+    .twinkle-star { animation: twinkle 2.6s ease-in-out infinite; }
+    .chevron-pulse { animation: pulseChevron 1.4s ease-in-out infinite; }
+
+    /* Tiêu đề Logo Game dạng chữ nổi 3D viền đậm */
+    .game-logo-text {
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 #1e3a8a,
+        0 6px 0 #172554,
+        0 10px 20px rgba(15, 23, 42, 0.45);
+      -webkit-text-stroke: 1.5px #1e3a8a;
+    }
+    .game-logo-gold {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 48%, #ea580c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #7c2d12) drop-shadow(0 8px 14px rgba(124, 45, 18, 0.4));
+    }
+    .game-logo-cyan {
+      background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #0c4a6e) drop-shadow(0 8px 14px rgba(12, 74, 110, 0.4));
+    }
+
+    /* Khung bảng điều khiển kiểu Game Console / Bảng gỗ-ngọc bóng bẩy */
+    .game-panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border: 4px solid #ffffff;
+      box-shadow:
+        0 0 0 3px rgba(14, 116, 144, 0.35),
+        0 10px 0 rgba(12, 74, 110, 0.28),
+        0 20px 38px rgba(15, 23, 42, 0.28),
+        inset 0 3px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Thanh HUD trên cùng khi đang chơi */
+    .game-hud {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 3px solid #38bdf8;
+      box-shadow:
+        0 6px 0 #082f49,
+        0 12px 24px rgba(15, 23, 42, 0.35),
+        inset 0 2px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Thanh tiến độ XP/Energy có sọc chuyển động */
+    .xp-bar-track {
+      background: #0f172a;
+      border: 3px solid #38bdf8;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(15, 23, 42, 0.25);
+    }
+    .xp-bar-fill {
+      background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.25) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0.25) 75%,
+        transparent 75%,
+        transparent
+      ), linear-gradient(90deg, #22d3ee 0%, #4ade80 50%, #facc15 100%);
+      background-size: 40px 40px, 100% 100%;
+      animation: progressStripe 1.2s linear infinite;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* Nút bấm game dạng nổi 3D có ánh bóng (Glossy Arcade Button) */
     .btn-game {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
       user-select: none;
       -webkit-user-select: none;
     }
+    .btn-game:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
     .btn-game:active:not(:disabled) {
-      transform: translateY(3px);
+      transform: translateY(4px) scale(0.98);
+    }
+    .btn-primary, .btn-success, .btn-warning, .btn-purple {
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+    .btn-primary::before, .btn-success::before, .btn-warning::before, .btn-purple::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      right: 8px;
+      height: 40%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
     }
     .btn-primary {
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 5px 0 #0369a1, 0 8px 16px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 6px 0 #075985, 0 10px 20px rgba(2, 132, 199, 0.35);
     }
     .btn-primary:active:not(:disabled) {
-      box-shadow: 0 2px 0 #0369a1;
+      box-shadow: 0 2px 0 #075985;
     }
     .btn-success {
       background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-      box-shadow: 0 5px 0 #15803d, 0 8px 16px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 6px 0 #14532d, 0 10px 22px rgba(22, 163, 74, 0.38);
     }
     .btn-success:active:not(:disabled) {
-      box-shadow: 0 2px 0 #15803d;
+      box-shadow: 0 2px 0 #14532d;
     }
     .btn-warning {
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-      box-shadow: 0 5px 0 #b45309, 0 8px 16px rgba(217, 119, 6, 0.25);
+      background: linear-gradient(180deg, #fcd34d 0%, #ea580c 100%);
+      box-shadow: 0 6px 0 #9a3412, 0 10px 20px rgba(234, 88, 12, 0.35);
     }
     .btn-warning:active:not(:disabled) {
-      box-shadow: 0 2px 0 #b45309;
+      box-shadow: 0 2px 0 #9a3412;
     }
     .btn-purple {
-      background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
-      box-shadow: 0 5px 0 #7e22ce, 0 8px 16px rgba(147, 51, 234, 0.25);
+      background: linear-gradient(180deg, #c084fc 0%, #7e22ce 100%);
+      box-shadow: 0 6px 0 #581c87, 0 10px 20px rgba(126, 34, 206, 0.35);
     }
     .btn-purple:active:not(:disabled) {
-      box-shadow: 0 2px 0 #7e22ce;
+      box-shadow: 0 2px 0 #581c87;
     }
     .btn-soft {
-      background: #ffffff;
-      box-shadow: 0 4px 0 #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: 0 5px 0 #94a3b8;
       border: 2px solid #cbd5e1;
     }
     .btn-soft:active:not(:disabled) {
-      box-shadow: 0 1px 0 #cbd5e1;
+      box-shadow: 0 1px 0 #94a3b8;
     }
 
-    /* Thẻ số kéo thả tối ưu cho cả cảm ứng iPad/Phone & chuột */
+    /* Thẻ số kéo thả dạng khối tinh thể / gạch game 3D phát sáng */
     .number-card {
+      position: relative;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
       cursor: grab;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-      box-shadow: 0 5px 0 #0284c7, 0 6px 12px rgba(14, 165, 233, 0.2);
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 62%, #0369a1 100%);
+      border: 3px solid #bae6fd;
+      box-shadow:
+        0 6px 0 #0c4a6e,
+        0 10px 18px rgba(12, 74, 110, 0.32),
+        inset 0 3px 0 rgba(255, 255, 255, 0.65);
+      text-shadow: 0 2px 0 rgba(12, 74, 110, 0.75);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .number-card::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 10px;
+      height: 36%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
     }
     .number-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px) scale(1.03);
+      box-shadow:
+        0 10px 0 #0c4a6e,
+        0 16px 24px rgba(14, 165, 233, 0.42),
+        inset 0 3px 0 rgba(255, 255, 255, 0.75);
     }
     .number-card.dragging-source {
-      opacity: 0.3;
-      transform: scale(0.95);
+      opacity: 0.25;
+      transform: scale(0.92);
     }
     .number-card-ghost {
       position: fixed;
       z-index: 9999;
       pointer-events: none;
-      transform: translate(-50%, -50%) scale(1.08) rotate(-2deg);
-      box-shadow: 0 16px 32px rgba(2, 132, 199, 0.35);
+      transform: translate(-50%, -50%) scale(1.1) rotate(-3deg);
+      box-shadow: 0 20px 36px rgba(2, 132, 199, 0.5), 0 0 0 4px rgba(250, 204, 21, 0.75);
     }
 
-    /* Ô thả đáp án */
+    /* Ô thả đáp án kiểu Bệ Phép Thuật / Bục Vinh Quang */
     .drop-slot {
-      transition: all 0.18s ease;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: inset 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+    .drop-slot.slot-rank-1 {
+      background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+      border-color: #eab308;
+    }
+    .drop-slot.slot-rank-mid {
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: #7dd3fc;
+    }
+    .drop-slot.slot-rank-last {
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: #34d399;
     }
     .drop-slot.slot-hover {
-      border-color: #0284c7 !important;
-      background-color: #e0f2fe !important;
-      transform: scale(1.04);
+      border-color: #f59e0b !important;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%) !important;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45);
     }
     .drop-slot.slot-correct {
       border-color: #16a34a !important;
-      background-color: #dcfce7 !important;
+      background: linear-gradient(180deg, #dcfce7 0%, #86efac 100%) !important;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
     }
     .drop-slot.slot-wrong {
       border-color: #ef4444 !important;
-      background-color: #fee2e2 !important;
+      background: linear-gradient(180deg, #fee2e2 0%, #fca5a5 100%) !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35);
+    }
+
+    /* Thẻ nguồn trong Chọn đáp án & Giọng nói dạng Ngọc sáng */
+    .gem-chip {
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border: 3px solid #38bdf8;
+      box-shadow: 0 5px 0 #0284c7, 0 8px 14px rgba(2, 132, 199, 0.2);
+    }
+    .gem-chip-purple {
+      background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 100%);
+      border: 3px solid #a855f7;
+      box-shadow: 0 5px 0 #7e22ce, 0 8px 14px rgba(126, 34, 206, 0.2);
+    }
+
+    /* Thẻ trắc nghiệm kiểu Khiên Chiến Đấu */
+    .mc-arcade-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid #cbd5e1;
+      box-shadow: 0 6px 0 #94a3b8, 0 8px 16px rgba(15, 23, 42, 0.1);
+    }
+    .mc-arcade-btn:hover {
+      border-color: #38bdf8;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      box-shadow: 0 6px 0 #0284c7, 0 10px 20px rgba(2, 132, 199, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Nền tia sáng xoay rực rỡ ở màn hình Tổng kết chiến thắng */
+    .victory-sunburst {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      top: -30px;
+      left: 50%;
+      margin-left: -110px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(250, 204, 21, 0.28) 0deg 15deg,
+        transparent 15deg 30deg
+      );
+      border-radius: 9999px;
+      animation: spinSlow 18s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Hiệu ứng chữ cộng điểm bay lên */
+    .floating-score-pop {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 2rem;
+      color: #fde047;
+      text-shadow: 0 3px 0 #b45309, 0 6px 14px rgba(0, 0, 0, 0.35);
+      -webkit-text-stroke: 1.5px #92400e;
+      animation: floatUpScore 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Hiệu ứng rung nhẹ khi sai & nảy khi đúng */
@@ -141,26 +376,26 @@
 
     /* Hiệu ứng sóng micro khi đang nghe giọng nói */
     @keyframes micPulse {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-      70% { box-shadow: 0 0 0 24px rgba(239, 68, 68, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { box-shadow: 0 0 0 28px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
     .mic-listening {
-      animation: micPulse 1.3s infinite;
+      animation: micPulse 1.2s infinite;
       background: linear-gradient(180deg, #f87171 0%, #dc2626 100%) !important;
-      box-shadow: 0 5px 0 #991b1b !important;
+      box-shadow: 0 6px 0 #7f1d1d !important;
     }
 
     /* Thanh sóng âm trang trí */
     @keyframes soundBar {
-      0%, 100% { height: 8px; }
-      50% { height: 28px; }
+      0%, 100% { height: 10px; }
+      50% { height: 32px; }
     }
     .sound-bar {
-      width: 6px;
+      width: 7px;
       border-radius: 9999px;
-      background: #ef4444;
-      animation: soundBar 0.7s ease-in-out infinite;
+      background: linear-gradient(180deg, #f43f5e 0%, #a855f7 100%);
+      animation: soundBar 0.65s ease-in-out infinite;
     }
 
     /* Canvas pháo giấy chúc mừng */
@@ -178,7 +413,7 @@
       body {
         background: #ffffff !important;
       }
-      .no-print {
+      .no-print, .game-bg-scene {
         display: none !important;
       }
       .print-only-clean {
@@ -188,7 +423,63 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-200">
+<body class="antialiased selection:bg-amber-200">
+  <!-- BỐI CẢNH ĐỒ HỌA SVG GAME ĐIỆN TỬ (Bầu trời, Ngôi sao, Mây trôi & Đồi xanh phiêu lưu) -->
+  <div class="game-bg-scene no-print" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sunGlow" cx="50%" cy="12%" r="55%">
+          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.55" />
+          <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#059669" stop-opacity="0.85" />
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ade80" />
+          <stop offset="100%" stop-color="#15803d" />
+        </linearGradient>
+      </defs>
+
+      <!-- Hào quang mặt trời trên đỉnh -->
+      <rect width="1440" height="900" fill="url(#sunGlow)" />
+
+      <!-- Các ngôi sao lấp lánh trên nền trời -->
+      <g fill="#fef08a">
+        <circle class="twinkle-star" cx="140" cy="110" r="4" style="animation-delay: 0s" />
+        <circle class="twinkle-star" cx="310" cy="70" r="3" style="animation-delay: 0.8s" />
+        <circle class="twinkle-star" cx="580" cy="95" r="4.5" style="animation-delay: 1.5s" />
+        <circle class="twinkle-star" cx="920" cy="65" r="3.5" style="animation-delay: 0.4s" />
+        <circle class="twinkle-star" cx="1180" cy="120" r="5" style="animation-delay: 1.2s" />
+        <circle class="twinkle-star" cx="1340" cy="80" r="3.5" style="animation-delay: 2s" />
+      </g>
+
+      <!-- Đám mây hoạt hình trôi nhẹ -->
+      <g class="cloud-a" fill="#ffffff" fill-opacity="0.78">
+        <path d="M120 190 h160 a32 32 0 0 0 0 -64 a46 46 0 0 0 -88 -12 a36 36 0 0 0 -72 24 a26 26 0 0 0 0 52 z" />
+        <path d="M980 210 h190 a34 34 0 0 0 0 -68 a50 50 0 0 0 -95 -14 a38 38 0 0 0 -76 26 a28 28 0 0 0 -19 56 z" />
+      </g>
+      <g class="cloud-b" fill="#ffffff" fill-opacity="0.52">
+        <path d="M520 155 h130 a24 24 0 0 0 0 -48 a36 36 0 0 0 -68 -10 a28 28 0 0 0 -56 18 a20 20 0 0 0 -6 40 z" />
+        <path d="M1210 310 h140 a25 25 0 0 0 0 -50 a38 38 0 0 0 -72 -10 a28 28 0 0 0 -58 20 a20 20 0 0 0 -10 40 z" />
+      </g>
+
+      <!-- Biểu tượng toán học bay lơ lửng kiểu RPG -->
+      <g class="float-bob" fill="#ffffff" fill-opacity="0.22" font-family="Baloo 2, sans-serif" font-weight="800">
+        <text x="85" y="420" font-size="76">&gt;</text>
+        <text x="1290" y="460" font-size="68">★</text>
+        <text x="115" y="640" font-size="56">+</text>
+        <text x="1310" y="230" font-size="64">123</text>
+      </g>
+
+      <!-- Lớp đồi xanh phía xa và phía gần kiểu game phiêu lưu -->
+      <path d="M0 740 Q 260 640 540 720 T 1120 690 T 1440 735 L 1440 900 L 0 900 Z" fill="url(#hillBack)" />
+      <path d="M0 805 Q 340 725 710 795 T 1440 770 L 1440 900 L 0 900 Z" fill="url(#hillFront)" />
+    </svg>
+  </div>
+
   <!-- Canvas pháo giấy -->
   <canvas id="confetti-canvas" class="hidden"></canvas>
 
@@ -196,37 +487,58 @@
   <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none max-w-sm ml-auto"></div>
 
   <!-- Khung chứa chính -->
-  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col">
+  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col">
 
     <!-- ==================== MÀN HÌNH 1: ĐĂNG NHẬP / THIẾT LẬP CHƠI ==================== -->
     <section id="screen-setup" class="flex-1 flex flex-col justify-center animate-pop">
-      <!-- Header thương hiệu -->
-      <div class="text-center mb-5 sm:mb-7">
-        <div class="inline-flex items-center gap-2 bg-white/90 px-4 py-1.5 rounded-full shadow-sm border border-sky-200 text-sky-700 font-extrabold text-sm mb-2">
-          <span>📚</span>
-          <span>Toán — Bộ Sách Kết Nối Tri Thức Với Cuộc Sống</span>
+      <!-- Header thương hiệu kiểu Game Arcade có Linh vật SVG -->
+      <div class="text-center mb-4 sm:mb-6">
+        <div class="inline-flex items-center gap-2 bg-slate-900/85 backdrop-blur px-4 py-1.5 rounded-full shadow-lg border-2 border-amber-300 text-amber-300 font-extrabold text-xs sm:text-sm mb-2">
+          <span>🎮</span>
+          <span>ĐẤU TRƯỜNG TOÁN KẾT NỐI TRI THỨC</span>
+          <span>✨</span>
         </div>
-        <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-800 tracking-tight leading-tight">
-          Sắp Xếp Từ <span class="text-sky-600">Lớn</span> Đến <span class="text-amber-500">Nhỏ</span>
-        </h1>
-        <p class="text-slate-600 font-semibold text-sm sm:text-base mt-1.5">
-          Bám sát chương trình Lớp 1 – Lớp 6 • Câu hỏi sinh ngẫu nhiên mỗi lượt chơi!
-        </p>
+
+        <div class="flex items-center justify-center gap-3 sm:gap-4">
+          <!-- Linh vật Cú Mèo / Robot Ngôi Sao SVG đáng yêu -->
+          <div class="hidden sm:block float-bob shrink-0" aria-hidden="true">
+            <svg width="68" height="68" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="44" r="30" fill="#FACC15" stroke="#1E3A8A" stroke-width="4" />
+              <circle cx="40" cy="48" r="21" fill="#FEF9C3" />
+              <path d="M22 22 L32 10 L40 19 L48 10 L58 22 Z" fill="#F97316" stroke="#1E3A8A" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="30" cy="42" r="7" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3" />
+              <circle cx="50" cy="42" r="7" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3" />
+              <circle cx="31.5" cy="42" r="3" fill="#0F172A" />
+              <circle cx="51.5" cy="42" r="3" fill="#0F172A" />
+              <path d="M36 52 Q40 58 44 52" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round" fill="none" />
+              <circle cx="22" cy="50" r="3.5" fill="#FB7185" fill-opacity="0.7" />
+              <circle cx="58" cy="50" r="3.5" fill="#FB7185" fill-opacity="0.7" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-none game-logo-text">
+              SẮP XẾP <span class="game-logo-gold">LỚN</span> ➔ <span class="game-logo-cyan">NHỎ</span>
+            </h1>
+            <p class="text-white font-extrabold text-xs sm:text-base mt-1.5 drop-shadow-[0_2px_2px_rgba(15,23,42,0.55)]">
+              Chinh phục Lớp 1 – Lớp 6 • Đề ngẫu nhiên mỗi ván • Kéo thả, Trắc nghiệm &amp; Giọng nói!
+            </p>
+          </div>
+        </div>
       </div>
 
       <!-- Thẻ thiết lập chia 2 cột trên iPad/Laptop, 1 cột trên Điện thoại -->
-      <div class="bg-white/95 backdrop-blur rounded-3xl shadow-xl border-2 border-white p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7">
+      <div class="game-panel rounded-[2rem] p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7">
         
         <!-- Cột trái: Thông tin Cá nhân / Nhóm chơi -->
         <div class="lg:col-span-5 flex flex-col gap-4">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold">1</span>
-            <h2 class="font-display text-xl font-bold text-slate-800">Thông tin người chơi</h2>
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-gradient-to-b from-sky-400 to-sky-600 text-white border-2 border-sky-200 shadow-md flex items-center justify-center font-display text-lg font-extrabold">1</span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-800">Hồ Sơ Chiến Binh</h2>
           </div>
 
           <!-- Tab Cá nhân / Nhóm chơi -->
-          <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
-            <button type="button" id="tab-individual" class="btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white text-sky-700 shadow-sm">
+          <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1.5 rounded-2xl border-2 border-slate-200">
+            <button type="button" id="tab-individual" class="btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-gradient-to-b from-sky-400 to-sky-600 text-white shadow-md border border-sky-300">
               <span>🧑‍🎓</span> Cá nhân
             </button>
             <button type="button" id="tab-group" class="btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-800">
@@ -241,7 +553,7 @@
                 Họ và tên học sinh <span class="text-rose-500">*</span>
               </label>
               <input id="input-name" type="text" maxlength="50" placeholder="Ví dụ: Nguyễn Minh An"
-                class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none font-bold text-slate-800 text-base transition" />
+                class="w-full px-4 py-3 rounded-2xl border-3 border-slate-200 bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-200/60 outline-none font-extrabold text-slate-800 text-base shadow-inner transition" />
             </div>
 
             <div>
@@ -249,7 +561,7 @@
                 Lớp <span class="text-rose-500">*</span>
               </label>
               <input id="input-class" type="text" maxlength="20" placeholder="Ví dụ: 1A, 3B, 5C..."
-                class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none font-bold text-slate-800 text-base transition" />
+                class="w-full px-4 py-3 rounded-2xl border-3 border-slate-200 bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-200/60 outline-none font-extrabold text-slate-800 text-base shadow-inner transition" />
             </div>
 
             <!-- Ô thành viên nhóm (chỉ hiện khi chọn Nhóm chơi) -->
@@ -258,41 +570,41 @@
                 Thành viên nhóm <span class="text-slate-400 font-semibold">(không bắt buộc)</span>
               </label>
               <input id="input-members" type="text" maxlength="120" placeholder="Ví dụ: An, Bình, Chi, Dũng"
-                class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none font-bold text-slate-800 text-sm transition" />
+                class="w-full px-4 py-3 rounded-2xl border-3 border-slate-200 bg-white focus:border-sky-500 focus:ring-4 focus:ring-sky-200/60 outline-none font-bold text-slate-800 text-sm shadow-inner transition" />
             </div>
           </div>
 
           <!-- Lối tắt xem Bảng xếp hạng / Giáo viên -->
-          <div class="mt-auto pt-2 flex flex-wrap gap-2">
-            <button type="button" id="btn-open-leaderboard-home" class="btn-game btn-soft flex-1 py-2.5 px-3 rounded-2xl text-sm font-extrabold text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-1.5">
-              <span>🏅</span> Bảng điểm
+          <div class="mt-auto pt-2 flex flex-wrap gap-2.5">
+            <button type="button" id="btn-open-leaderboard-home" class="btn-game btn-warning flex-1 py-2.5 px-3 rounded-2xl text-sm font-extrabold text-white flex items-center justify-center gap-1.5">
+              <span>🏆</span> Bảng điểm
             </button>
-            <button type="button" id="btn-open-teacher-home" class="btn-game btn-soft flex-1 py-2.5 px-3 rounded-2xl text-sm font-extrabold text-indigo-700 hover:bg-indigo-50 flex items-center justify-center gap-1.5">
+            <button type="button" id="btn-open-teacher-home" class="btn-game btn-purple flex-1 py-2.5 px-3 rounded-2xl text-sm font-extrabold text-white flex items-center justify-center gap-1.5">
               <span>👩‍🏫</span> Giáo viên
             </button>
           </div>
         </div>
 
         <!-- Cột phải: Chọn chế độ chơi, Khối lớp & Chủ đề KNTT, Số câu -->
-        <div class="lg:col-span-7 flex flex-col gap-4 lg:border-l-2 lg:border-slate-100 lg:pl-7">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold">2</span>
-            <h2 class="font-display text-xl font-bold text-slate-800">Chọn cách chơi & chương trình SGK</h2>
+        <div class="lg:col-span-7 flex flex-col gap-4 lg:border-l-2 lg:border-sky-100 lg:pl-7">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 text-white border-2 border-amber-200 shadow-md flex items-center justify-center font-display text-lg font-extrabold">2</span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-800">Chọn Đấu Trường &amp; Nhiệm Vụ</h2>
           </div>
 
           <!-- 3 Chế độ chơi -->
           <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Hình thức tương tác</p>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-2">⚔️ Chế độ chiến đấu</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="mode-selector">
-              <button type="button" data-mode="drag_drop" class="mode-card btn-game p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1 shadow-sm">
-                <span class="text-2xl">🧩</span>
+              <button type="button" data-mode="drag_drop" class="mode-card btn-game p-3 rounded-2xl border-3 border-sky-500 bg-gradient-to-b from-sky-50 to-sky-100 text-left flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1 shadow-md">
+                <span class="text-2xl drop-shadow">🧩</span>
                 <div>
-                  <div class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">Kéo thả</div>
-                  <div class="text-xs font-semibold text-slate-500">Kéo hoặc chạm xếp số</div>
+                  <div class="font-extrabold text-sky-900 text-sm sm:text-base leading-tight">Kéo thả</div>
+                  <div class="text-xs font-bold text-sky-700/80">Kéo hoặc chạm xếp số</div>
                 </div>
               </button>
               <button type="button" data-mode="multiple_choice" class="mode-card btn-game p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 text-left flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1">
-                <span class="text-2xl">✅</span>
+                <span class="text-2xl">⚡</span>
                 <div>
                   <div class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">Chọn đáp án</div>
                   <div class="text-xs font-semibold text-slate-500">Chọn dãy giảm dần đúng</div>
@@ -302,7 +614,7 @@
                 <span class="text-2xl">🎙️</span>
                 <div>
                   <div class="font-extrabold text-slate-800 text-sm sm:text-base leading-tight">Đọc giọng nói</div>
-                  <div class="text-xs font-semibold text-slate-500">Đọc lớn → nhỏ (+3đ)</div>
+                  <div class="text-xs font-semibold text-slate-500">Đọc lớn → nhỏ (+3⭐)</div>
                 </div>
               </button>
             </div>
@@ -310,184 +622,184 @@
 
           <!-- 6 Khối lớp theo SGK Toán Kết nối tri thức -->
           <div>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Khối lớp (SGK Kết nối tri thức — Đủ chủ đề cả năm)</p>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-2">🗺️ Bản đồ Khối lớp (SGK Kết nối tri thức)</p>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="level-selector">
-              <button type="button" data-level="1" class="level-card btn-game p-2.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left">
+              <button type="button" data-level="1" class="level-card btn-game p-2.5 rounded-2xl border-2 border-emerald-500 bg-gradient-to-b from-emerald-50 to-emerald-100 text-left shadow-sm">
                 <div class="flex items-center justify-between gap-1">
-                  <span class="font-extrabold text-emerald-800 text-sm">🌱 Lớp 1</span>
-                  <span class="text-[11px] font-extrabold bg-white/80 text-emerald-700 px-1.5 py-0.5 rounded-full">10đ</span>
+                  <span class="font-extrabold text-emerald-900 text-sm">🌱 Lớp 1</span>
+                  <span class="text-[11px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">10⭐</span>
                 </div>
-                <p class="text-[11px] font-semibold text-slate-600 mt-0.5 leading-snug">Chủ đề 1 → 10 (Cả năm)</p>
+                <p class="text-[11px] font-bold text-emerald-800/80 mt-0.5 leading-snug">Chủ đề 1 → 10</p>
               </button>
 
               <button type="button" data-level="2" class="level-card btn-game p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-teal-300 text-left">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-extrabold text-slate-800 text-sm">🌿 Lớp 2</span>
-                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full">12đ</span>
+                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">12⭐</span>
                 </div>
-                <p class="text-[11px] font-semibold text-slate-600 mt-0.5 leading-snug">Chủ đề 1 → 14 (Cả năm)</p>
+                <p class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">Chủ đề 1 → 14</p>
               </button>
 
               <button type="button" data-level="3" class="level-card btn-game p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 text-left">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-extrabold text-slate-800 text-sm">🚀 Lớp 3</span>
-                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full">15đ</span>
+                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">15⭐</span>
                 </div>
-                <p class="text-[11px] font-semibold text-slate-600 mt-0.5 leading-snug">Chủ đề 1 → 16 (Cả năm)</p>
+                <p class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">Chủ đề 1 → 16</p>
               </button>
 
               <button type="button" data-level="4" class="level-card btn-game p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-left">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-extrabold text-slate-800 text-sm">🧭 Lớp 4</span>
-                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full">18đ</span>
+                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">18⭐</span>
                 </div>
-                <p class="text-[11px] font-semibold text-slate-600 mt-0.5 leading-snug">Chủ đề 1 → 13 (Cả năm)</p>
+                <p class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">Chủ đề 1 → 13</p>
               </button>
 
               <button type="button" data-level="5" class="level-card btn-game p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-300 text-left">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-extrabold text-slate-800 text-sm">⚡ Lớp 5</span>
-                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full">20đ</span>
+                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">20⭐</span>
                 </div>
-                <p class="text-[11px] font-semibold text-slate-600 mt-0.5 leading-snug">Chủ đề 1 → 12 (Cả năm)</p>
+                <p class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">Chủ đề 1 → 12</p>
               </button>
 
               <button type="button" data-level="6" class="level-card btn-game p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-purple-300 text-left">
                 <div class="flex items-center justify-between gap-1">
                   <span class="font-extrabold text-slate-800 text-sm">👑 Lớp 6</span>
-                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full">25đ</span>
+                  <span class="text-[11px] font-extrabold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">25⭐</span>
                 </div>
-                <p class="text-[11px] font-semibold text-slate-600 mt-0.5 leading-snug">Chương I → IX (Cả năm)</p>
+                <p class="text-[11px] font-semibold text-slate-500 mt-0.5 leading-snug">Chương I → IX</p>
               </button>
             </div>
           </div>
 
           <!-- Chọn chủ đề chi tiết trong SGK Kết nối tri thức của khối đang chọn -->
-          <div class="bg-sky-50/70 border-2 border-sky-100 rounded-2xl p-3">
-            <label for="select-topic" class="block text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-1.5">
-              📖 Chủ đề theo SGK Kết nối tri thức
+          <div class="bg-gradient-to-r from-sky-50 via-indigo-50/70 to-sky-50 border-2 border-sky-200 rounded-2xl p-3 shadow-inner">
+            <label for="select-topic" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-1.5">
+              📜 Màn chơi / Chủ đề SGK Kết nối tri thức
             </label>
-            <select id="select-topic" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-200 bg-white font-bold text-sm text-slate-800 outline-none focus:border-sky-500">
+            <select id="select-topic" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-300 bg-white font-extrabold text-sm text-slate-800 outline-none focus:border-indigo-500 shadow-sm">
               <!-- Sinh tự động theo khối lớp -->
             </select>
-            <p id="topic-desc" class="text-xs font-semibold text-slate-600 mt-1.5"></p>
+            <p id="topic-desc" class="text-xs font-bold text-slate-600 mt-1.5"></p>
           </div>
 
           <!-- Chọn số câu hỏi & nút Bắt đầu -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-            <div class="flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-2xl">
-              <span class="text-xs font-extrabold text-slate-600 whitespace-nowrap">Số câu:</span>
+            <div class="flex items-center gap-2 bg-slate-900/90 px-3.5 py-2 rounded-2xl border-2 border-slate-700 shadow-md">
+              <span class="text-xs font-extrabold text-amber-300 whitespace-nowrap">🎯 Số ải:</span>
               <div class="flex gap-1.5" id="qcount-selector">
-                <button type="button" data-count="5" class="qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm bg-white text-sky-700 shadow-sm">5</button>
-                <button type="button" data-count="8" class="qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm text-slate-600 hover:bg-white/60">8</button>
-                <button type="button" data-count="10" class="qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm text-slate-600 hover:bg-white/60">10</button>
+                <button type="button" data-count="5" class="qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm bg-amber-400 text-slate-900 shadow-sm">5</button>
+                <button type="button" data-count="8" class="qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm text-slate-200 hover:bg-slate-700">8</button>
+                <button type="button" data-count="10" class="qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm text-slate-200 hover:bg-slate-700">10</button>
               </div>
             </div>
 
-            <button type="button" id="btn-start-game" class="btn-game btn-success flex-1 py-3.5 px-6 rounded-2xl text-white font-display text-xl sm:text-2xl font-extrabold tracking-wide flex items-center justify-center gap-2">
-              <span>▶</span> Bắt Đầu Chơi Ngay!
+            <button type="button" id="btn-start-game" class="btn-game btn-success flex-1 py-3.5 px-6 rounded-2xl text-white font-display text-2xl font-extrabold tracking-wide flex items-center justify-center gap-2">
+              <span>🚀</span> VÀO TRẬN NGAY!
             </button>
           </div>
         </div>
       </div>
 
       <!-- Thông báo đồng bộ đám mây nhỏ nếu giáo viên đã cấu hình -->
-      <div id="sync-status-home" class="text-center mt-4 text-xs font-bold text-slate-500"></div>
+      <div id="sync-status-home" class="text-center mt-4 text-xs font-extrabold text-white drop-shadow"></div>
     </section>
 
     <!-- ==================== MÀN HÌNH 2: KHU VỰC CHƠI CHÍNH ==================== -->
     <section id="screen-play" class="hidden flex-1 flex flex-col gap-3 sm:gap-4">
-      <!-- Top Bar trạng thái -->
-      <header class="bg-white/95 backdrop-blur rounded-2xl sm:rounded-3xl shadow-md border-2 border-white px-3.5 py-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div id="play-avatar" class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl font-bold shrink-0">🧑‍🎓</div>
+      <!-- Top Bar HUD kiểu Game Điện Tử -->
+      <header class="game-hud rounded-2xl sm:rounded-3xl px-3.5 py-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="play-avatar" class="w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 border-2 border-white shadow-md flex items-center justify-center text-2xl shrink-0">🧑‍🎓</div>
           <div class="min-w-0">
-            <div id="play-player-name" class="font-extrabold text-slate-800 text-sm sm:text-base truncate">Nguyễn Minh An</div>
-            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-500">
-              <span id="play-player-class" class="bg-slate-100 px-2 py-0.5 rounded-full">Lớp 3A</span>
-              <span id="play-level-badge" class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Lớp 1 • KNTT</span>
+            <div id="play-player-name" class="font-display font-extrabold text-white text-base sm:text-lg truncate leading-tight">Nguyễn Minh An</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold mt-0.5">
+              <span id="play-player-class" class="bg-sky-500/30 border border-sky-400/50 text-sky-200 px-2 py-0.5 rounded-full">Lớp 3A</span>
+              <span id="play-level-badge" class="bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 px-2 py-0.5 rounded-full">Lớp 1 • KNTT</span>
             </div>
           </div>
         </div>
 
-        <!-- Điểm, Chuỗi, Tiến độ, Điều khiển -->
-        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-          <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-2xl">
+        <!-- Điểm, Combo Streak, Tiến độ, Điều khiển -->
+        <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+          <div id="hud-score-pill" class="flex items-center gap-1.5 bg-slate-800 border-2 border-amber-400 px-3 py-1 rounded-2xl shadow-inner">
             <span class="text-lg">⭐</span>
-            <span id="play-score" class="font-display text-lg sm:text-xl font-extrabold text-amber-600">0</span>
+            <span id="play-score" class="font-display text-lg sm:text-2xl font-extrabold text-amber-300 leading-none">0</span>
           </div>
-          <div id="play-streak-badge" class="hidden sm:flex items-center gap-1 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-2xl text-xs font-extrabold text-rose-600">
-            <span>🔥</span><span id="play-streak">0</span>
+          <div id="play-streak-badge" class="hidden sm:flex items-center gap-1 bg-rose-600/90 border-2 border-rose-300 px-2.5 py-1 rounded-2xl text-xs font-extrabold text-white shadow">
+            <span>🔥</span><span>x</span><span id="play-streak">0</span>
           </div>
-          <div class="bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold text-sky-700">
-            Câu <span id="play-progress-text">1/5</span>
+          <div class="bg-sky-600/90 border-2 border-sky-300 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold text-white">
+            Ải <span id="play-progress-text">1/5</span>
           </div>
-          <button type="button" id="btn-toggle-sound" title="Bật/Tắt âm thanh" class="btn-game btn-soft w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+          <button type="button" id="btn-toggle-sound" title="Bật/Tắt âm thanh" class="btn-game bg-slate-700 hover:bg-slate-600 border-2 border-slate-500 w-10 h-10 rounded-xl flex items-center justify-center text-lg shadow">
             🔊
           </button>
-          <button type="button" id="btn-quit-game" title="Về màn hình chính" class="btn-game btn-soft px-3 h-10 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600">
+          <button type="button" id="btn-quit-game" title="Về màn hình chính" class="btn-game bg-rose-600 hover:bg-rose-500 border-2 border-rose-400 px-3 h-10 rounded-xl text-xs sm:text-sm font-extrabold text-white shadow">
             Thoát
           </button>
         </div>
       </header>
 
-      <!-- Thanh tiến độ trực quan -->
-      <div class="w-full h-3 bg-white/80 rounded-full overflow-hidden shadow-inner border border-white">
-        <div id="play-progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 rounded-full transition-all duration-500" style="width: 20%"></div>
+      <!-- Thanh tiến độ XP/Energy kiểu Game -->
+      <div class="xp-bar-track w-full h-4 rounded-full overflow-hidden p-0.5">
+        <div id="play-progress-bar" class="xp-bar-fill h-full rounded-full transition-all duration-500" style="width: 20%"></div>
       </div>
 
-      <!-- Khung câu hỏi chính -->
-      <main id="question-stage" class="bg-white/95 backdrop-blur rounded-3xl shadow-xl border-2 border-white p-4 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+      <!-- Khung đấu trường câu hỏi chính -->
+      <main id="question-stage" class="game-panel rounded-[2rem] p-4 sm:p-7 flex-1 flex flex-col justify-between gap-4">
         <!-- Dòng đề bài & chỉ dẫn chiều Lớn -> Nhỏ -->
         <div class="text-center">
-          <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
-            <span id="question-topic-pill" class="inline-flex items-center gap-1 bg-indigo-50 border border-indigo-200 text-indigo-700 px-3 py-1 rounded-full text-xs font-extrabold">
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5">
+            <span id="question-topic-pill" class="inline-flex items-center gap-1 bg-indigo-600 text-white border-2 border-indigo-300 shadow-sm px-3.5 py-1 rounded-full text-xs font-extrabold">
               📖 Chủ đề SGK
             </span>
-            <span class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-100 via-sky-100 to-emerald-100 px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold text-slate-700">
+            <span class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white border-2 border-amber-200 shadow-sm px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold">
               <span>👑 LỚN NHẤT</span>
-              <span class="text-sky-600">➔</span>
+              <span class="font-black">➔</span>
               <span>NHỎ NHẤT 📉</span>
             </span>
           </div>
-          <h2 id="question-prompt" class="font-display text-xl sm:text-3xl font-extrabold text-slate-800">
+          <h2 id="question-prompt" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-800 leading-tight">
             Hãy sắp xếp các số sau từ LỚN ĐẾN NHỎ!
           </h2>
-          <p id="question-subhint" class="text-xs sm:text-sm font-bold text-slate-500 mt-1">
+          <p id="question-subhint" class="text-xs sm:text-sm font-bold text-sky-700 mt-1">
             Kéo thẻ số thả vào ô hoặc chạm vào thẻ để xếp nhanh
           </p>
         </div>
 
         <!-- ==================== VÙNG TƯƠNG TÁC A: KÉO THẢ ==================== -->
         <div id="area-drag-drop" class="hidden flex-1 flex flex-col justify-center gap-5 sm:gap-6">
-          <!-- Khay ô đích xếp thứ tự -->
+          <!-- Khay bệ xếp thứ tự -->
           <div>
-            <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 px-1 mb-2">
-              <span class="text-amber-600">👑 LỚN NHẤT (Vị trí 1)</span>
-              <span class="text-emerald-600">NHỎ NHẤT (Vị trí cuối) 📉</span>
+            <div class="flex items-center justify-between text-xs font-extrabold px-1 mb-2">
+              <span class="bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full">👑 LỚN NHẤT (Bục 1)</span>
+              <span class="bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 rounded-full">NHỎ NHẤT (Bục cuối) 📉</span>
             </div>
             <div id="drop-slots-container" class="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
               <!-- Các ô thả sinh tự động bằng JS -->
             </div>
           </div>
 
-          <!-- Khay thẻ số gốc -->
-          <div class="bg-slate-50/90 border-2 border-dashed border-slate-300 rounded-3xl p-3.5 sm:p-5">
-            <div class="text-center text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
-              Kho thẻ số cần sắp xếp
+          <!-- Khay kho khối năng lượng số gốc -->
+          <div class="bg-gradient-to-b from-slate-800 to-slate-900 border-4 border-sky-400/70 rounded-3xl p-4 sm:p-5 shadow-inner">
+            <div class="text-center text-xs font-extrabold uppercase tracking-widest text-sky-300 mb-3">
+              ✨ KHO KHỐI SỐ — KÉO HOẶC CHẠM ĐỂ XẾP ✨
             </div>
-            <div id="source-cards-container" class="flex flex-wrap items-center justify-center gap-3 min-h-[76px]">
+            <div id="source-cards-container" class="flex flex-wrap items-center justify-center gap-3 min-h-[80px]">
               <!-- Các thẻ số sinh tự động bằng JS -->
             </div>
           </div>
 
           <!-- Cụm nút hành động Kéo thả -->
           <div class="flex items-center justify-center gap-3 pt-1">
-            <button type="button" id="btn-reset-drag" class="btn-game btn-soft py-3 px-4 sm:px-5 rounded-2xl font-extrabold text-slate-700 text-sm sm:text-base">
+            <button type="button" id="btn-reset-drag" class="btn-game btn-soft py-3 px-4 sm:px-6 rounded-2xl font-extrabold text-slate-700 text-sm sm:text-base">
               ↺ Xếp lại
             </button>
-            <button type="button" id="btn-check-drag" class="btn-game btn-primary py-3 px-7 sm:px-10 rounded-2xl text-white font-display text-lg sm:text-xl font-extrabold">
-              Kiểm Tra Đáp Án ✓
+            <button type="button" id="btn-check-drag" class="btn-game btn-warning py-3 px-7 sm:px-10 rounded-2xl text-white font-display text-xl sm:text-2xl font-extrabold tracking-wide">
+              ⚔️ KIỂM TRA!
             </button>
           </div>
         </div>
@@ -495,15 +807,15 @@
         <!-- ==================== VÙNG TƯƠNG TÁC B: CHỌN ĐÁP ÁN ==================== -->
         <div id="area-multiple-choice" class="hidden flex-1 flex flex-col justify-center gap-5">
           <!-- Dãy số gốc của đề -->
-          <div class="bg-sky-50/80 border-2 border-sky-200 rounded-3xl p-4 text-center">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-600 mb-2.5">Các số cần sắp xếp</div>
-            <div id="mc-source-numbers" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <div class="bg-gradient-to-b from-slate-800 to-slate-900 border-4 border-sky-400 rounded-3xl p-4 sm:p-5 text-center shadow-lg">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-3">🎯 CÁC SỐ CẦN SẮP XẾP</div>
+            <div id="mc-source-numbers" class="flex flex-wrap items-center justify-center gap-3">
               <!-- Sinh bằng JS -->
             </div>
           </div>
 
           <!-- 4 phương án A, B, C, D (1 cột trên điện thoại, 2x2 trên iPad/Laptop) -->
-          <div id="mc-choices-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div id="mc-choices-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
             <!-- Sinh bằng JS -->
           </div>
         </div>
@@ -511,28 +823,28 @@
         <!-- ==================== VÙNG TƯƠNG TÁC C: ĐỌC GIỌNG NÓI ==================== -->
         <div id="area-voice" class="hidden flex-1 flex flex-col justify-center items-center gap-4 sm:gap-5">
           <!-- Các số cần đọc -->
-          <div class="w-full bg-purple-50/80 border-2 border-purple-200 rounded-3xl p-4 text-center">
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-700">Hãy đọc các số này từ LỚN ĐẾN NHỎ</span>
-              <button type="button" id="btn-read-aloud" class="btn-game bg-white border border-purple-200 text-purple-700 px-2.5 py-1 rounded-full text-xs font-extrabold hover:bg-purple-100">
+          <div class="w-full bg-gradient-to-b from-indigo-950 to-purple-950 border-4 border-purple-400 rounded-3xl p-4 sm:p-5 text-center shadow-lg">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🎙️ ĐỌC CÁC SỐ TỪ LỚN ĐẾN NHỎ</span>
+              <button type="button" id="btn-read-aloud" class="btn-game bg-white/15 hover:bg-white/25 border border-purple-300 text-white px-3 py-1 rounded-full text-xs font-extrabold">
                 🔊 Nghe đọc mẫu
               </button>
             </div>
-            <div id="voice-source-numbers" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <div id="voice-source-numbers" class="flex flex-wrap items-center justify-center gap-3">
               <!-- Sinh bằng JS -->
             </div>
           </div>
 
           <!-- Cảnh báo nếu trình duyệt không hỗ trợ mic -->
-          <div id="voice-unsupported-banner" class="hidden w-full bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-center text-sm font-bold text-amber-800">
+          <div id="voice-unsupported-banner" class="hidden w-full bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 text-center text-sm font-bold text-amber-900">
             ⚠️ Trình duyệt/thiết bị này chưa hỗ trợ nhận diện giọng nói trực tiếp. Bạn hãy bấm nút chuyển sang <b>Kéo thả</b> hoặc <b>Chọn đáp án</b> ngay bên dưới để tiếp tục nhé!
           </div>
 
-          <!-- Nút Micro lớn ở trung tâm -->
+          <!-- Nút Micro dạng Năng Lượng Lớn ở trung tâm -->
           <div class="flex flex-col items-center gap-3">
-            <button type="button" id="btn-mic-toggle" class="btn-game btn-purple w-24 h-24 sm:w-28 sm:h-28 rounded-full text-white flex flex-col items-center justify-center gap-1">
-              <span id="mic-icon" class="text-4xl">🎙️</span>
-              <span id="mic-label" class="text-xs font-extrabold">Bấm để nói</span>
+            <button type="button" id="btn-mic-toggle" class="btn-game btn-purple w-28 h-28 sm:w-32 sm:h-32 rounded-full text-white flex flex-col items-center justify-center gap-1 border-4 border-purple-200">
+              <span id="mic-icon" class="text-4xl drop-shadow">🎙️</span>
+              <span id="mic-label" class="text-xs font-extrabold tracking-wide">Bấm để nói</span>
             </button>
 
             <!-- Thanh sóng âm khi đang nghe -->
@@ -546,9 +858,9 @@
           </div>
 
           <!-- Khung hiển thị lời nói trực tiếp & số nhận diện được -->
-          <div class="w-full max-w-xl bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 text-center">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">Hệ thống nghe được:</div>
-            <div id="voice-transcript" class="font-bold text-slate-700 text-base sm:text-lg min-h-[28px]">
+          <div class="w-full max-w-xl bg-slate-900 border-3 border-purple-400/70 rounded-2xl p-3.5 text-center shadow-inner">
+            <div class="text-[11px] font-extrabold uppercase tracking-widest text-purple-300 mb-1">Radar giọng nói nghe được:</div>
+            <div id="voice-transcript" class="font-extrabold text-white text-base sm:text-lg min-h-[28px]">
               (Bấm nút Micro và đọc rõ từng số từ lớn đến nhỏ...)
             </div>
             <div id="voice-detected-chips" class="flex flex-wrap items-center justify-center gap-1.5 mt-2"></div>
@@ -563,23 +875,23 @@
               🧩 Đổi sang Kéo thả
             </button>
             <button type="button" id="btn-fallback-mc" class="btn-game btn-soft py-2 px-3.5 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-700">
-              ✅ Đổi sang Chọn đáp án
+              ⚡ Đổi sang Chọn đáp án
             </button>
           </div>
         </div>
 
         <!-- Khung phản hồi kết quả (Đúng / Gợi ý / Giải thích + Nút Câu tiếp theo) -->
-        <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 animate-pop">
+        <div id="feedback-box" class="hidden rounded-2xl p-4 border-3 shadow-md animate-pop">
           <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="flex items-start gap-3 text-left w-full">
-              <span id="feedback-emoji" class="text-3xl shrink-0">🎉</span>
+              <span id="feedback-emoji" class="text-4xl shrink-0 drop-shadow">🎉</span>
               <div>
                 <div id="feedback-title" class="font-display text-lg sm:text-xl font-extrabold"></div>
                 <p id="feedback-message" class="text-sm font-bold mt-0.5"></p>
               </div>
             </div>
-            <button type="button" id="btn-next-question" class="hidden btn-game btn-success py-3 px-6 rounded-2xl text-white font-display text-lg font-extrabold whitespace-nowrap w-full sm:w-auto shrink-0">
-              Câu Tiếp Theo ➔
+            <button type="button" id="btn-next-question" class="hidden btn-game btn-success py-3 px-6 rounded-2xl text-white font-display text-xl font-extrabold whitespace-nowrap w-full sm:w-auto shrink-0">
+              Ải Tiếp Theo ➔
             </button>
           </div>
         </div>
@@ -590,19 +902,22 @@
     <section id="screen-summary" class="hidden flex-1 flex flex-col gap-5 animate-pop">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         
-        <!-- Cột trái: Thẻ tổng kết lượt vừa chơi -->
-        <div id="current-result-card" class="lg:col-span-5 bg-white/95 backdrop-blur rounded-3xl shadow-xl border-2 border-white p-5 sm:p-6 flex flex-col items-center text-center">
-          <div id="sum-badge-icon" class="text-6xl mb-1">🏆</div>
-          <div id="sum-rank-title" class="inline-block bg-amber-100 text-amber-800 px-4 py-1 rounded-full font-extrabold text-sm mb-2">
+        <!-- Cột trái: Thẻ tổng kết chiến thắng -->
+        <div id="current-result-card" class="game-panel lg:col-span-5 rounded-[2rem] p-5 sm:p-6 flex flex-col items-center text-center relative overflow-hidden">
+          <!-- Tia sáng chiến thắng xoay phía sau cúp -->
+          <div class="victory-sunburst no-print" aria-hidden="true"></div>
+
+          <div id="sum-badge-icon" class="relative z-10 text-7xl mb-1 drop-shadow-lg float-bob">🏆</div>
+          <div id="sum-rank-title" class="relative z-10 inline-block bg-gradient-to-r from-amber-400 to-orange-500 text-white border-2 border-amber-200 px-5 py-1 rounded-full font-display font-extrabold text-base shadow-md mb-2">
             Siêu Trí Tuệ
           </div>
-          <h2 id="sum-player-name" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-800">Nguyễn Minh An</h2>
-          <p id="sum-player-meta" class="text-sm font-bold text-slate-500 mt-0.5">Lớp 3A • Kéo thả • Lớp 1 (KNTT)</p>
+          <h2 id="sum-player-name" class="relative z-10 font-display text-2xl sm:text-3xl font-extrabold text-slate-800">Nguyễn Minh An</h2>
+          <p id="sum-player-meta" class="relative z-10 text-xs sm:text-sm font-bold text-slate-500 mt-0.5">Lớp 3A • Kéo thả • Lớp 1 (KNTT)</p>
 
-          <!-- Điểm số nổi bật -->
-          <div class="my-4 w-full bg-gradient-to-br from-sky-50 to-amber-50 border-2 border-amber-200 rounded-3xl p-4">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Tổng điểm đạt được</div>
-            <div class="font-display text-5xl font-extrabold text-sky-600 mt-1">
+          <!-- Điểm số nổi bật kiểu Bảng Điểm Arcade -->
+          <div class="relative z-10 my-4 w-full bg-gradient-to-b from-slate-800 to-slate-900 border-4 border-amber-400 rounded-3xl p-4 shadow-lg">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-sky-300">TỔNG ĐIỂM CHIẾN THẮNG</div>
+            <div class="font-display text-5xl font-extrabold text-amber-300 mt-1 drop-shadow">
               <span id="sum-score">0</span>
               <span class="text-xl text-slate-400">/ <span id="sum-max-score">50</span></span>
             </div>
@@ -610,64 +925,64 @@
           </div>
 
           <!-- 3 chỉ số phụ -->
-          <div class="grid grid-cols-3 gap-2 w-full mb-4">
-            <div class="bg-emerald-50 rounded-2xl p-2.5 border border-emerald-100">
-              <div class="text-xs font-extrabold text-emerald-600">Đúng</div>
-              <div id="sum-correct" class="font-display text-xl font-extrabold text-emerald-800">5/5</div>
+          <div class="relative z-10 grid grid-cols-3 gap-2.5 w-full mb-4">
+            <div class="bg-gradient-to-b from-emerald-50 to-emerald-100 rounded-2xl p-2.5 border-2 border-emerald-300 shadow-sm">
+              <div class="text-xs font-extrabold text-emerald-700">Chính xác</div>
+              <div id="sum-correct" class="font-display text-xl font-extrabold text-emerald-900">5/5</div>
             </div>
-            <div class="bg-sky-50 rounded-2xl p-2.5 border border-sky-100">
-              <div class="text-xs font-extrabold text-sky-600">Đúng lần 1</div>
-              <div id="sum-first-try" class="font-display text-xl font-extrabold text-sky-800">4</div>
+            <div class="bg-gradient-to-b from-sky-50 to-sky-100 rounded-2xl p-2.5 border-2 border-sky-300 shadow-sm">
+              <div class="text-xs font-extrabold text-sky-700">Đúng lần 1</div>
+              <div id="sum-first-try" class="font-display text-xl font-extrabold text-sky-900">4</div>
             </div>
-            <div class="bg-purple-50 rounded-2xl p-2.5 border border-purple-100">
-              <div class="text-xs font-extrabold text-purple-600">Thời gian</div>
-              <div id="sum-duration" class="font-display text-xl font-extrabold text-purple-800">0:45</div>
+            <div class="bg-gradient-to-b from-purple-50 to-purple-100 rounded-2xl p-2.5 border-2 border-purple-300 shadow-sm">
+              <div class="text-xs font-extrabold text-purple-700">Thời gian</div>
+              <div id="sum-duration" class="font-display text-xl font-extrabold text-purple-900">0:45</div>
             </div>
           </div>
 
           <!-- Xem lại từng câu (thu gọn) -->
-          <details id="sum-review-details" class="w-full text-left bg-slate-50 rounded-2xl border border-slate-200 p-3 mb-4">
+          <details id="sum-review-details" class="relative z-10 w-full text-left bg-white rounded-2xl border-2 border-slate-200 p-3 mb-4 shadow-sm">
             <summary class="font-extrabold text-sm text-slate-700 cursor-pointer select-none">
-              📋 Xem lại chi tiết từng câu hỏi
+              📜 Xem nhật ký từng ải vừa vượt qua
             </summary>
             <div id="sum-review-list" class="mt-2.5 space-y-2 max-h-56 overflow-y-auto pr-1 text-xs"></div>
           </details>
 
           <!-- Cụm nút hành động sau khi chơi -->
-          <div class="grid grid-cols-2 gap-2.5 w-full mt-auto no-print">
-            <button type="button" id="btn-play-again" class="btn-game btn-success col-span-2 py-3.5 rounded-2xl text-white font-display text-xl font-extrabold">
-              🔄 Chơi Lượt Mới (Đề Ngẫu Nhiên)
+          <div class="relative z-10 grid grid-cols-2 gap-2.5 w-full mt-auto no-print">
+            <button type="button" id="btn-play-again" class="btn-game btn-success col-span-2 py-3.5 rounded-2xl text-white font-display text-xl font-extrabold tracking-wide">
+              🚀 CHƠI VÁN MỚI (ĐỀ NGẪU NHIÊN)
             </button>
             <button type="button" id="btn-change-setup" class="btn-game btn-soft py-2.5 rounded-2xl font-extrabold text-sm text-slate-700">
-              ⚙️ Đổi lớp / Chế độ
+              🗺️ Đổi lớp / Chế độ
             </button>
-            <button type="button" id="btn-open-teacher-summary" class="btn-game btn-soft py-2.5 rounded-2xl font-extrabold text-sm text-indigo-700">
-              👩‍🏫 Khu vực Giáo viên
+            <button type="button" id="btn-open-teacher-summary" class="btn-game btn-purple py-2.5 rounded-2xl font-extrabold text-sm text-white">
+              👩‍🏫 Giáo viên
             </button>
           </div>
         </div>
 
-        <!-- Cột phải: Bảng xếp hạng -->
-        <div class="lg:col-span-7 bg-white/95 backdrop-blur rounded-3xl shadow-xl border-2 border-white p-5 sm:p-6 flex flex-col">
+        <!-- Cột phải: Bảng xếp hạng Đấu Trường -->
+        <div class="game-panel lg:col-span-7 rounded-[2rem] p-5 sm:p-6 flex flex-col">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div class="flex items-center gap-2">
-              <span class="text-2xl">🏅</span>
-              <h3 class="font-display text-2xl font-extrabold text-slate-800">Bảng Xếp Hạng</h3>
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-500 border-2 border-amber-200 shadow flex items-center justify-center text-2xl">🏆</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-800">Bảng Vàng Đấu Trường</h3>
             </div>
-            <div id="lb-sync-pill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+            <div id="lb-sync-pill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
               Lưu trên thiết bị
             </div>
           </div>
 
           <!-- Khung khóa bảng xếp hạng dành cho giáo viên -->
-          <div id="leaderboard-locked-panel" class="flex-1 flex flex-col items-center justify-center text-center bg-slate-50/90 border-2 border-dashed border-slate-200 rounded-2xl p-6 min-h-[260px]">
-            <div class="text-5xl mb-3">🔒</div>
-            <h4 class="font-display text-xl font-extrabold text-slate-800">Bảng Xếp Hạng Dành Cho Giáo Viên</h4>
-            <p class="text-sm font-semibold text-slate-500 mt-1 max-w-xs">
-              Vui lòng nhập mã PIN giáo viên để mở xem bảng xếp hạng của lớp.
+          <div id="leaderboard-locked-panel" class="flex-1 flex flex-col items-center justify-center text-center bg-gradient-to-b from-slate-800 to-slate-900 border-4 border-sky-400/60 rounded-3xl p-6 min-h-[270px] shadow-inner">
+            <div class="text-6xl mb-3 drop-shadow">🔐</div>
+            <h4 class="font-display text-2xl font-extrabold text-amber-300">Bảng Xếp Hạng Dành Cho Giáo Viên</h4>
+            <p class="text-sm font-semibold text-sky-100/90 mt-1 max-w-xs">
+              Nhập mã PIN giáo viên để mở khóa Bảng Vàng và xem thứ hạng của cả lớp.
             </p>
-            <button type="button" id="btn-unlock-leaderboard" class="btn-game btn-primary mt-4 py-2.5 px-6 rounded-2xl text-white font-display text-lg font-extrabold">
-              🔐 Mở Bảng Xếp Hạng
+            <button type="button" id="btn-unlock-leaderboard" class="btn-game btn-warning mt-5 py-3 px-7 rounded-2xl text-white font-display text-xl font-extrabold">
+              🔑 MỞ BẢNG XẾP HẠNG
             </button>
           </div>
 
@@ -676,23 +991,23 @@
             <!-- Thanh làm mới dữ liệu đám mây -->
             <div class="flex items-center justify-between gap-2 mb-3 no-print">
               <span class="text-xs font-bold text-slate-500">Lọc nhanh theo lớp, chế độ hoặc tải điểm mới nhất:</span>
-              <button type="button" id="btn-refresh-cloud-lb" class="btn-game bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded-xl font-extrabold text-xs shrink-0">
+              <button type="button" id="btn-refresh-cloud-lb" class="btn-game bg-indigo-600 hover:bg-indigo-500 border border-indigo-400 text-white px-3.5 py-1.5 rounded-xl font-extrabold text-xs shrink-0 shadow">
                 ☁️ Tải điểm mới nhất
               </button>
             </div>
 
             <!-- Bộ lọc nhanh -->
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4 no-print">
-              <select id="filter-lb-class" class="px-3 py-2 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm bg-white text-slate-700 outline-none focus:border-sky-400">
+              <select id="filter-lb-class" class="px-3 py-2 rounded-xl border-2 border-sky-200 font-extrabold text-xs sm:text-sm bg-white text-slate-700 outline-none focus:border-sky-500">
                 <option value="all">Tất cả các lớp</option>
               </select>
-              <select id="filter-lb-mode" class="px-3 py-2 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm bg-white text-slate-700 outline-none focus:border-sky-400">
+              <select id="filter-lb-mode" class="px-3 py-2 rounded-xl border-2 border-sky-200 font-extrabold text-xs sm:text-sm bg-white text-slate-700 outline-none focus:border-sky-500">
                 <option value="all">Mọi chế độ</option>
                 <option value="drag_drop">🧩 Kéo thả</option>
-                <option value="multiple_choice">✅ Chọn đáp án</option>
+                <option value="multiple_choice">⚡ Chọn đáp án</option>
                 <option value="voice">🎙️ Đọc giọng nói</option>
               </select>
-              <select id="filter-lb-level" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border-2 border-slate-200 font-bold text-xs sm:text-sm bg-white text-slate-700 outline-none focus:border-sky-400">
+              <select id="filter-lb-level" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border-2 border-sky-200 font-extrabold text-xs sm:text-sm bg-white text-slate-700 outline-none focus:border-sky-500">
                 <option value="all">Mọi khối lớp</option>
                 <option value="1">🌱 Lớp 1 (KNTT)</option>
                 <option value="2">🌿 Lớp 2 (KNTT)</option>
@@ -1199,6 +1514,17 @@
           });
         }
       } catch {}
+    }
+
+    // Hiệu ứng chữ cộng điểm bay nổi giữa màn hình khi trả lời đúng
+    function spawnFloatingScore(text) {
+      const el = document.createElement('div');
+      el.className = 'floating-score-pop';
+      el.textContent = text;
+      el.style.left = '50%';
+      el.style.top = '42%';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
     }
 
     // ===================== 4. BỘ SINH CÂU HỎI ĐỘNG BÁM SÁT SGK TOÁN KẾT NỐI TRI THỨC (ĐỦ CHỦ ĐỀ CẢ NĂM) =====================
@@ -3350,13 +3676,11 @@
       appState.modeType = type;
       const isGroup = type === 'group';
 
-      $('tab-individual').className = isGroup
-        ? 'btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-800'
-        : 'btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white text-sky-700 shadow-sm';
+      const activeTab = 'btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-gradient-to-b from-sky-400 to-sky-600 text-white shadow-md border border-sky-300';
+      const inactiveTab = 'btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-800';
 
-      $('tab-group').className = isGroup
-        ? 'btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white text-sky-700 shadow-sm'
-        : 'btn-game py-2.5 px-3 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-800';
+      $('tab-individual').className = isGroup ? inactiveTab : activeTab;
+      $('tab-group').className = isGroup ? activeTab : inactiveTab;
 
       $('label-name').innerHTML = isGroup
         ? 'Tên nhóm chơi <span class="text-rose-500">*</span>'
@@ -3370,8 +3694,58 @@
       document.querySelectorAll('.mode-card').forEach((card) => {
         const active = card.dataset.mode === mode;
         card.className = active
-          ? 'mode-card btn-game p-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-left flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1 shadow-sm'
+          ? 'mode-card btn-game p-3 rounded-2xl border-2 border-sky-500 bg-gradient-to-b from-sky-50 to-sky-100 ring-2 ring-sky-300/60 text-left flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1 shadow-md'
           : 'mode-card btn-game p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 text-left flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1';
+      });
+    }
+
+    function selectLevel(level, preferredTopicId = 'all') {
+      appState.level = LEVEL_CONFIG[level] ? level : 1;
+      const activeStyles = {
+        1: 'border-emerald-500 bg-gradient-to-b from-emerald-50 to-emerald-100 ring-2 ring-emerald-300/60',
+        2: 'border-teal-500 bg-gradient-to-b from-teal-50 to-teal-100 ring-2 ring-teal-300/60',
+        3: 'border-sky-500 bg-gradient-to-b from-sky-50 to-sky-100 ring-2 ring-sky-300/60',
+        4: 'border-indigo-500 bg-gradient-to-b from-indigo-50 to-indigo-100 ring-2 ring-indigo-300/60',
+        5: 'border-amber-500 bg-gradient-to-b from-amber-50 to-amber-100 ring-2 ring-amber-300/60',
+        6: 'border-purple-500 bg-gradient-to-b from-purple-50 to-purple-100 ring-2 ring-purple-300/60'
+      };
+      document.querySelectorAll('.level-card').forEach((card) => {
+        const lvl = Number(card.dataset.level);
+        const active = lvl === appState.level;
+        card.className = `level-card btn-game p-2.5 rounded-2xl border-2 text-left ${
+          active ? activeStyles[lvl] + ' shadow-md' : 'border-slate-200 bg-white hover:border-slate-300'
+        }`;
+      });
+
+      // Cập nhật danh sách chủ đề SGK Kết nối tri thức tương ứng với khối lớp
+      const cfg = getLevelInfo(appState.level);
+      const selectEl = $('select-topic');
+      selectEl.innerHTML = '';
+      cfg.topics.forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.label;
+        selectEl.appendChild(opt);
+      });
+
+      const validTopic = cfg.topics.some((t) => t.id === preferredTopicId) ? preferredTopicId : 'all';
+      appState.topicId = validTopic;
+      selectEl.value = validTopic;
+      updateTopicDescription();
+    }
+
+    function updateTopicDescription() {
+      const topicObj = getTopicInfo(appState.level, appState.topicId);
+      $('topic-desc').textContent = topicObj ? topicObj.desc : '';
+    }
+
+    function selectQuestionCount(count) {
+      appState.questionCount = count;
+      document.querySelectorAll('.qcount-btn').forEach((btn) => {
+        const active = Number(btn.dataset.count) === count;
+        btn.className = active
+          ? 'qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm bg-amber-400 text-slate-900 shadow-sm'
+          : 'qcount-btn px-3 py-1 rounded-xl font-extrabold text-sm text-slate-200 hover:bg-slate-700';
       });
     }
 
@@ -3604,15 +3978,14 @@
 
         const slot = document.createElement('div');
         slot.dataset.slotIndex = String(idx);
-        const rankLabel = idx === 0 ? '1 • Lớn nhất' : (idx === q.items.length - 1 ? `${idx + 1} • Nhỏ nhất` : `Vị trí ${idx + 1}`);
+        const rankLabel = idx === 0 ? '👑 #1 Lớn nhất' : (idx === q.items.length - 1 ? `📉 #${idx + 1} Nhỏ nhất` : `⭐ Bục ${idx + 1}`);
+        const rankStyle = idx === 0 ? 'slot-rank-1' : (idx === q.items.length - 1 ? 'slot-rank-last' : 'slot-rank-mid');
 
-        slot.className = `drop-slot flex-1 min-h-[84px] sm:min-h-[96px] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center p-2 relative ${
-          placedItem ? 'border-sky-400 bg-sky-50/70' : 'border-slate-300 bg-slate-50/80'
-        }`;
+        slot.className = `drop-slot ${rankStyle} flex-1 min-h-[92px] sm:min-h-[104px] rounded-2xl border-3 border-dashed flex flex-col items-center justify-center p-2 relative`;
 
         const tag = document.createElement('span');
-        tag.className = `text-[11px] font-extrabold uppercase tracking-wide mb-1 ${
-          idx === 0 ? 'text-amber-600' : idx === q.items.length - 1 ? 'text-emerald-600' : 'text-slate-400'
+        tag.className = `text-[11px] font-extrabold uppercase tracking-wide mb-1.5 ${
+          idx === 0 ? 'text-amber-700' : idx === q.items.length - 1 ? 'text-emerald-700' : 'text-sky-700'
         }`;
         tag.textContent = rankLabel;
         slot.appendChild(tag);
@@ -3622,7 +3995,7 @@
           slot.appendChild(card);
         } else {
           const placeholder = document.createElement('div');
-          placeholder.className = 'text-slate-300 font-extrabold text-2xl select-none';
+          placeholder.className = 'w-10 h-10 rounded-full bg-white/70 border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400 font-display font-extrabold text-xl select-none';
           placeholder.textContent = '?';
           slot.appendChild(placeholder);
         }
@@ -3631,7 +4004,7 @@
 
         if (idx < q.items.length - 1) {
           const arrow = document.createElement('span');
-          arrow.className = 'hidden sm:inline-block font-display text-2xl font-extrabold text-sky-400 select-none';
+          arrow.className = 'chevron-pulse hidden sm:inline-block font-display text-3xl font-extrabold text-amber-500 drop-shadow-sm select-none';
           arrow.textContent = '>';
           slotWrapper.appendChild(arrow);
         }
@@ -3642,8 +4015,8 @@
       const unplaced = q.items.filter((it) => !appState.dragSlots.includes(it.itemId));
       if (unplaced.length === 0) {
         const doneHint = document.createElement('div');
-        doneHint.className = 'text-sm font-extrabold text-emerald-600';
-        doneHint.textContent = '✨ Đã xếp đủ các số! Hãy bấm "Kiểm Tra Đáp Án" bên dưới nhé.';
+        doneHint.className = 'text-sm sm:text-base font-extrabold text-amber-300 animate-pop';
+        doneHint.textContent = '⚡ Đã nạp đủ khối số! Hãy bấm nút "⚔️ KIỂM TRA!" bên dưới nhé!';
         sourceEl.appendChild(doneHint);
       } else {
         unplaced.forEach((item) => {
@@ -3655,7 +4028,7 @@
     function createDraggableCard(item, fromSlotIndex) {
       const card = document.createElement('div');
       card.className =
-        `number-card bg-gradient-to-b from-sky-400 to-sky-500 text-white font-display font-extrabold rounded-2xl min-w-[78px] text-center whitespace-nowrap ${getCardFontSizeClass(item.label)}`;
+        `number-card text-white font-display font-extrabold rounded-2xl min-w-[82px] text-center whitespace-nowrap ${getCardFontSizeClass(item.label)}`;
       card.textContent = item.label;
       card.dataset.itemId = item.itemId;
 
@@ -3788,8 +4161,67 @@
 
       q.items.forEach((item) => {
         const chip = document.createElement('div');
-        chip.className = `bg-white border-2 border-sky-300 text-sky-800 font-display font-extrabold rounded-2xl shadow-sm whitespace-nowrap ${
-          isLongNumbers ? 'text-lg sm:text-xl px-3 py-1.5' : 'text-2xl sm:text-3xl px-4 py-2'
+        chip.className = `gem-chip text-sky-900 font-display font-extrabold rounded-2xl whitespace-nowrap ${
+          isLongNumbers ? 'text-lg sm:text-xl px-3.5 py-2' : 'text-2xl sm:text-3xl px-5 py-2.5'
+        }`;
+        chip.textContent = item.label;
+        srcEl.appendChild(chip);
+      });
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const badgeColors = [
+        'from-sky-400 to-sky-600 border-sky-200',
+        'from-amber-400 to-orange-500 border-amber-200',
+        'from-emerald-400 to-emerald-600 border-emerald-200',
+        'from-purple-400 to-purple-600 border-purple-200'
+      ];
+      q.choices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mc-btn btn-game mc-arcade-btn p-3.5 sm:p-4 rounded-2xl text-left flex items-center gap-3.5 transition';
+        btn.dataset.choiceIndex = String(idx);
+
+        const textClass = isLongNumbers
+          ? 'font-display text-sm sm:text-base font-extrabold text-slate-800 leading-snug'
+          : 'font-display text-lg sm:text-2xl font-extrabold text-slate-800 tracking-wide';
+
+        btn.innerHTML = `
+          <span class="w-11 h-11 rounded-2xl bg-gradient-to-b ${badgeColors[idx]} border-2 text-white font-display text-xl font-extrabold flex items-center justify-center shrink-0 shadow-md">${letters[idx]}</span>
+          <span class="${textClass} break-words">${choice.labels.join('  >  ')}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (appState.isQuestionLocked) return;
+          if (choice.isCorrect) {
+            btn.classList.remove('mc-arcade-btn');
+            btn.classList.add('border-3', 'border-emerald-500', 'bg-gradient-to-b', 'from-emerald-50', 'to-emerald-100', 'shadow-md');
+            evaluateAnswer(true);
+          } else {
+            btn.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
+            setTimeout(() => btn.classList.remove('animate-shake'), 420);
+            evaluateAnswer(false);
+          }
+        });
+
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    // ===================== 12. CHẾ ĐỘ C: ĐỌC GIỌNG NÓI TIẾNG VIỆT =====================
+    function getSpeechRecognitionClass() {
+      return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    }
+
+    function renderVoiceBoard() {
+      const q = appState.questions[appState.currentIndex];
+      const srcEl = $('voice-source-numbers');
+      srcEl.innerHTML = '';
+
+      const isLongNumbers = q.items.some((it) => it.label.length >= 7);
+      q.items.forEach((item) => {
+        const chip = document.createElement('div');
+        chip.className = `gem-chip-purple text-purple-950 font-display font-extrabold rounded-2xl whitespace-nowrap ${
+          isLongNumbers ? 'text-lg sm:text-xl px-3.5 py-2' : 'text-2xl sm:text-3xl px-5 py-2.5'
         }`;
         chip.textContent = item.label;
         srcEl.appendChild(chip);
@@ -4114,13 +4546,22 @@
         $('play-score').textContent = appState.score;
         $('play-streak').textContent = appState.streak;
 
+        // Hiệu ứng nảy HUD điểm & chữ điểm bay lên kiểu game arcade
+        const scorePill = $('hud-score-pill');
+        if (scorePill) {
+          scorePill.classList.remove('animate-pop');
+          void scorePill.offsetWidth;
+          scorePill.classList.add('animate-pop');
+        }
+        spawnFloatingScore(appState.streak >= 2 ? `+${pts} ⭐ COMBO x${appState.streak}!` : `+${pts} ⭐`);
+
         recordQuestionResult(q, true, pts);
 
-        box.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+        box.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
         emoji.textContent = isFirstTry ? '🎉' : '👏';
-        title.textContent = `Chính xác! +${pts} điểm ${bonusNotes.length ? `(${bonusNotes.join(', ')})` : ''}`;
+        title.textContent = `Tuyệt vời! +${pts} điểm ${bonusNotes.length ? `(${bonusNotes.join(', ')})` : ''}`;
         msg.textContent = q.explanationText;
-        nextBtn.textContent = appState.currentIndex === appState.questions.length - 1 ? 'Xem Tổng Kết 🏆' : 'Câu Tiếp Theo ➔';
+        nextBtn.textContent = appState.currentIndex === appState.questions.length - 1 ? 'Xem Chiến Thắng 🏆' : 'Ải Tiếp Theo ➔';
         nextBtn.classList.remove('hidden');
       } else {
         playSound('wrong');
@@ -4128,9 +4569,9 @@
         $('play-streak').textContent = '0';
 
         if (appState.attemptsThisQuestion === 1) {
-          box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+          box.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-950');
           emoji.textContent = '💡';
-          title.textContent = 'Chưa đúng lắm, bạn thử lại lần nữa nhé!';
+          title.textContent = 'Gần đúng rồi, thử lại lần nữa nhé!';
           msg.textContent = q.hintText;
           nextBtn.classList.add('hidden');
         } else {
@@ -4138,11 +4579,11 @@
           stopVoiceRecognition();
           recordQuestionResult(q, false, 0);
 
-          box.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+          box.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
           emoji.textContent = '📘';
-          title.textContent = 'Cùng xem đáp án đúng nhé!';
+          title.textContent = 'Cùng xem đáp án chuẩn nhé!';
           msg.textContent = q.explanationText;
-          nextBtn.textContent = appState.currentIndex === appState.questions.length - 1 ? 'Xem Tổng Kết 🏆' : 'Câu Tiếp Theo ➔';
+          nextBtn.textContent = appState.currentIndex === appState.questions.length - 1 ? 'Xem Chiến Thắng 🏆' : 'Ải Tiếp Theo ➔';
           nextBtn.classList.remove('hidden');
         }
       }
@@ -4338,25 +4779,34 @@
       }
 
       const medals = ['🥇', '🥈', '🥉'];
+      const topFrames = [
+        'bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100 border-amber-400 shadow-md',
+        'bg-gradient-to-r from-slate-50 via-slate-100 to-slate-200/70 border-slate-300 shadow-sm',
+        'bg-gradient-to-r from-orange-50 via-amber-50 to-orange-100/80 border-orange-300 shadow-sm'
+      ];
       filtered.forEach((rec, idx) => {
         const isCurrent = appState.lastCompletedRecord && appState.lastCompletedRecord.recordId === rec.recordId;
         const row = document.createElement('div');
-        row.className = `flex items-center justify-between gap-3 p-3 rounded-2xl border-2 transition ${
-          isCurrent ? 'bg-sky-50 border-sky-400 shadow-sm' : 'bg-slate-50/80 border-slate-100'
-        }`;
+        const frameClass = isCurrent
+          ? 'bg-gradient-to-r from-sky-50 to-sky-100 border-sky-500 ring-2 ring-sky-300/60 shadow-md'
+          : (idx < 3 ? topFrames[idx] : 'bg-white border-slate-200 hover:border-sky-300');
 
-        const rankDisp = idx < 3 ? `<span class="text-2xl">${medals[idx]}</span>` : `<span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-xs flex items-center justify-center">#${idx + 1}</span>`;
+        row.className = `flex items-center justify-between gap-3 p-3 rounded-2xl border-2 transition ${frameClass}`;
+
+        const rankDisp = idx < 3
+          ? `<span class="text-3xl drop-shadow">${medals[idx]}</span>`
+          : `<span class="w-8 h-8 rounded-xl bg-slate-800 text-amber-300 font-display font-extrabold text-sm flex items-center justify-center shadow">#${idx + 1}</span>`;
         const typeBadge = rec.modeType === 'group' ? '👥 Nhóm' : '🧑‍🎓 Cá nhân';
 
         row.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
-            <div class="shrink-0 w-8 flex justify-center">${rankDisp}</div>
+            <div class="shrink-0 w-9 flex justify-center">${rankDisp}</div>
             <div class="min-w-0">
-              <div class="font-extrabold text-slate-800 text-sm sm:text-base truncate">
+              <div class="font-display font-extrabold text-slate-800 text-base sm:text-lg truncate leading-tight">
                 ${escapeHtml(rec.displayName)}
-                ${isCurrent ? '<span class="ml-1 text-[10px] bg-sky-600 text-white px-1.5 py-0.5 rounded-full align-middle">Mới</span>' : ''}
+                ${isCurrent ? '<span class="ml-1 text-[10px] bg-sky-600 text-white px-2 py-0.5 rounded-full align-middle font-sans">Mới</span>' : ''}
               </div>
-              <div class="text-xs font-bold text-slate-500 flex flex-wrap gap-x-2 gap-y-0.5">
+              <div class="text-xs font-bold text-slate-500 flex flex-wrap gap-x-2 gap-y-0.5 mt-0.5">
                 <span>${typeBadge}</span>
                 <span>• Lớp ${escapeHtml(rec.className)}</span>
                 <span>• ${MODE_LABELS[rec.gameMode] || rec.gameMode}</span>
@@ -4364,9 +4814,9 @@
               </div>
             </div>
           </div>
-          <div class="text-right shrink-0">
-            <div class="font-display text-xl font-extrabold text-amber-600">${rec.totalScore}đ</div>
-            <div class="text-[11px] font-bold text-slate-500">${rec.correctCount}/${rec.totalQuestions} đúng • ${formatDuration(rec.totalDurationSec)}</div>
+          <div class="text-right shrink-0 bg-slate-900 px-3 py-1.5 rounded-xl border border-amber-400/70">
+            <div class="font-display text-lg sm:text-xl font-extrabold text-amber-300 leading-none">${rec.totalScore}⭐</div>
+            <div class="text-[10px] font-bold text-sky-200 mt-0.5">${rec.correctCount}/${rec.totalQuestions} • ${formatDuration(rec.totalDurationSec)}</div>
           </div>
         `;
         listEl.appendChild(row);
